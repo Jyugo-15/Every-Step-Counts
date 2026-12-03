@@ -73,19 +73,6 @@ p{margin:0 0 14px}
 .card .num{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:9px;background:var(--accent-soft);color:var(--accent-ink);font-weight:700;font-size:14px;margin-bottom:10px}
 .card p{color:var(--ink-2);font-size:15px;margin:0}
 
-/* why: terminal vs milestone timelines */
-.why{display:grid;gap:14px;margin-top:8px}
-.tl{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px}
-.tl .head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:12px}
-.tl .head b{font-size:15.5px}
-.tl .head span{font-size:13.5px;color:var(--ink-3)}
-.track{position:relative;height:10px;border-radius:99px;background:#e8ecf3;margin:30px 6px 44px}
-.dot{position:absolute;top:50%;width:16px;height:16px;border-radius:50%;transform:translate(-50%,-50%);border:3px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.08)}
-.dot.ms{background:var(--accent)} .dot.end{background:var(--good)} .dot.fail{background:#c0c7d2}
-.dot i{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;font-style:normal;font-size:12.5px;color:var(--ink-2)}
-.dot i.up{bottom:20px;font-weight:600;color:var(--ink)} .dot i.dn{top:20px}
-.note{font-size:13.5px;color:var(--ink-3);margin:0}
-
 /* video slots */
 .tabs{display:flex;justify-content:center;gap:8px;margin:0 0 20px}
 .tab{padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:#fff;font:600 14.5px Inter,sans-serif;color:var(--ink-2);cursor:pointer}
@@ -183,26 +170,6 @@ footer{padding:28px 0 40px;text-align:center;color:var(--ink-3);font-size:13.5px
     <div class="figure">
       <img src="static/images/teaser.png" alt="Three rollouts of the same LIBERO-Long task that make different progress but all receive zero terminal reward." loading="lazy">
       <p class="caption"><b>Different intermediate achievements, identical terminal rewards.</b> Three rollouts of the same task, placing both moka pots on the stove, make different progress, yet none of them completes the task and all receive zero terminal reward.</p>
-    </div>
-
-    <div class="why narrow wrap" style="padding:0;margin-top:26px">
-      <div class="tl">
-        <div class="head"><b>Task-outcome reward</b><span>one signal, at the very end</span></div>
-        <div class="track">
-          <span class="dot fail" style="left:95%"><i class="up">r = 0</i><i class="dn">episode fails</i></span>
-        </div>
-        <p class="note">A failed rollout carries no positive signal, and in a successful one the reward arrives long after the actions that earned it.</p>
-      </div>
-      <div class="tl">
-        <div class="head"><b>ESC milestone rewards</b><span>one signal per verified achievement, at its completion time</span></div>
-        <div class="track">
-          <span class="dot ms" style="left:22%"><i class="up">+w<sub>1</sub></i><i class="dn">grasp pot 1</i></span>
-          <span class="dot ms" style="left:47%"><i class="up">+w<sub>2</sub></i><i class="dn">pot 1 on stove</i></span>
-          <span class="dot ms" style="left:71%"><i class="up">+w<sub>3</sub></i><i class="dn">grasp pot 2</i></span>
-          <span class="dot fail" style="left:95%"><i class="up">r = 0</i><i class="dn">episode fails</i></span>
-        </div>
-        <p class="note">Schematic. The same failed rollout now reinforces every step it did complete, at the moment it completed it.</p>
-      </div>
     </div>
   </div>
 </section>
