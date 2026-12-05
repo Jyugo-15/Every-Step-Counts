@@ -92,8 +92,9 @@ p{margin:0 0 14px}
 .vbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px 14px;background:var(--bg-alt);border:1px solid var(--line);border-radius:var(--radius);padding:14px 18px;max-width:860px;margin:0 auto 18px}
 .vbar label{font-weight:600;font-size:15px}
 .vbar select{font:500 15px Inter,sans-serif;color:var(--ink);padding:9px 36px 9px 12px;border:1.5px solid var(--accent);border-radius:8px;background:#fff;max-width:100%;min-width:min(420px,100%);cursor:pointer}
-.vkind{display:flex;gap:8px}
-.vplayer{background:#f4f7fb;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;max-width:520px;margin:0 auto}
+.vpair{display:grid;grid-template-columns:repeat(2,minmax(0,360px));gap:20px;justify-content:center}
+.vplayer{margin:0;background:#f4f7fb;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.vplayer figcaption{font-weight:600;font-size:14.5px;text-align:center;padding:9px 10px;background:#fff;border-bottom:1px solid var(--line)}
 .vplayer video{display:block;width:100%;height:auto;aspect-ratio:640/844}
 .vnote{font-size:13px;color:var(--ink-3);text-align:center;margin:10px 0 0}
 
@@ -116,6 +117,7 @@ footer{padding:28px 0 40px;text-align:center;color:var(--ink-3);font-size:13.5px
 
 @media (max-width:820px){
   .cards,.stats,.vgrid.c3,.vgrid.c2{grid-template-columns:1fr}
+  .vpair{grid-template-columns:minmax(0,360px)}
   .nav nav{gap:14px} section{padding:42px 0} .hero{padding-top:44px}
 }
 </style>
@@ -197,7 +199,7 @@ footer{padding:28px 0 40px;text-align:center;color:var(--ink-3);font-size:13.5px
   <div class="wrap">
     <h2>Milestones, verified as they happen</h2>
     <div class="rule"></div>
-    <p class="lede">Rollouts collected while training ESC on LIBERO-Long, with the milestone verifier's output for each one. A box lights up at the moment the verifier marks that milestone complete. Select a task and an outcome.</p>
+    <p class="lede">Rollouts collected while training ESC on LIBERO-Long, with the milestone verifier's output for each one. A box lights up at the moment the verifier marks that milestone complete. Select a task to see one rollout that completes it and one that stops partway.</p>
 
     <div class="vbar">
       <label for="vtask">Task</label>
@@ -215,12 +217,11 @@ footer{padding:28px 0 40px;text-align:center;color:var(--ink-3);font-size:13.5px
             <option value="9">put the yellow and white mug in the microwave and close it</option>
           </optgroup>
       </select>
-      <div class="vkind" role="tablist" aria-label="Outcome">
-        <button class="tab" role="tab" aria-selected="true" data-kind="success">Task completed</button>
-        <button class="tab" role="tab" aria-selected="false" data-kind="partial">Partial progress</button>
-      </div>
     </div>
-    <div class="vplayer"><video id="vvideo" src="static/videos/verifier/task8_success.mp4" autoplay muted loop playsinline controls preload="metadata"></video></div>
+    <div class="vpair">
+      <figure class="vplayer"><figcaption>Task completed</figcaption><video id="vvideo-success" src="static/videos/verifier/task8_success.mp4" autoplay muted loop playsinline preload="metadata"></video></figure>
+      <figure class="vplayer"><figcaption>Partial progress</figcaption><video id="vvideo-partial" src="static/videos/verifier/task8_partial.mp4" autoplay muted loop playsinline preload="metadata"></video></figure>
+    </div>
     <p class="vnote">Videos play at 2× speed; times are in simulation seconds.</p>
   </div>
 </section>
@@ -320,14 +321,11 @@ document.querySelectorAll('#rollouts .tab').forEach(function (tab) {
   });
 });
 (function () {
-  var video = document.getElementById('vvideo'), task = '8', kind = 'success';
-  function show() { video.src = 'static/videos/verifier/task' + task + '_' + kind + '.mp4'; video.play().catch(function () {}); }
   var sel = document.getElementById('vtask');
-  sel.addEventListener('change', function () { task = sel.value; show(); });
-  document.querySelectorAll('.vkind .tab').forEach(function (b) {
-    b.addEventListener('click', function () {
-      document.querySelectorAll('.vkind .tab').forEach(function (x) { x.setAttribute('aria-selected', x === b ? 'true' : 'false'); });
-      kind = b.dataset.kind; show();
+  sel.addEventListener('change', function () {
+    ['success', 'partial'].forEach(function (kind) {
+      var v = document.getElementById('vvideo-' + kind);
+      v.src = 'static/videos/verifier/task' + sel.value + '_' + kind + '.mp4'; v.play().catch(function () {});
     });
   });
 })();
